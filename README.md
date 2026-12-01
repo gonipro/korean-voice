@@ -1,13 +1,35 @@
 # korean-voice · 한국어 문체 점수 · AI 티 지우개
 
+[English](README.en.md) | **한국어**
+
 내 글 5편이면 **내 문체 기준**이 생기고(쌓아 둔 글이 많을수록 더 정확해요),
 새 글이 얼마나 **나다운지**, 얼마나 **AI 같은지** 숫자로 보여 줘요.
 AI 같은 문장은 짚어서 **내 말투로** 고쳐 줘요.
+
+<p align="center"><img src="docs/example-1.png" alt="같은 주제로 쓴 두 글의 나다움·AI 티 점수" width="48%"> <img src="docs/example-2.png" alt="AI 같은 문장을 짚고 이유를 붙인 결과" width="48%"></p>
+
+그림 속 숫자는 [`examples/`](examples) 글(가상 인물)로 실제 돌린 결과예요.
 
 > ### 개발 몰라도 돼요. 클로드에게 이렇게만 말하세요
 > **"github.com/gonipro/korean-voice 이 스킬 설치하고, 내 글로 내 문체 기준 만들어 줘"**
 >
 > 5편부터 시작돼요. 블로그·스레드처럼 오래 써 온 글이 많다면 많이 넣을수록 내 말투를 더 정확하게 잡아요.
+
+## 쓰는 법 두 가지
+
+### 1. 설치 없이 바로 해 보기 (제일 쉬워요)
+1. [PROMPT.md](PROMPT.md)를 열고 상자 안을 전부 복사해요.
+2. 자주 쓰는 AI(클로드·챗GPT·제미나이)에 붙여 넣어요.
+3. 평소 내가 쓴 글 5편을 이어서 붙여 넣어요.
+
+계산기 없이 AI가 세는 거라 점수는 대략 값이에요. 글은 그 AI 서비스로 보내져요.
+
+### 2. 클로드 코드 스킬로 쓰기
+클로드에게 이렇게 말하세요.
+> "github.com/gonipro/korean-voice 이 스킬 설치하고, 내 글로 내 문체 기준 만들어 줘"
+
+`skills/korean-voice/SKILL.md`가 클로드에게 주는 설명서예요. 기준 만들기 → 채점 → 내 말투로 고쳐 쓰기까지 알아서 해요.
+점수는 내 컴퓨터에서 계산해서 매번 같은 숫자가 나와요.
 
 ---
 
@@ -93,11 +115,6 @@ node scripts/kv.mjs score my-voice.json 새글.txt --json
 node scripts/kv.mjs profile examples/samples/*.txt > examples/my-voice.json
 node scripts/kv.mjs score examples/my-voice.json examples/draft_ai.txt
 ```
-
-## 클로드 코드 스킬로 쓰기
-
-`skills/korean-voice/SKILL.md`가 클로드에게 주는 설명서예요.
-클로드에게 저장소 주소를 주고 설치해 달라고 하면, 기준 만들기 → 채점 → 내 말투로 고쳐 쓰기까지 알아서 해요.
 
 ## 알아 둘 것
 
